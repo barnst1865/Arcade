@@ -101,13 +101,17 @@ $("card").addEventListener("close", () => { open = null; history.replaceState(nu
 
 // ---------- is the game online yet? ----------
 // Asks each game's site once. Only a clear "nothing here" hides the Play button:
-// if the check itself fails for any other reason, Play stays.
+// if the check fails for any other reason, Play stays.
 async function check(game) {
   try {
     const res = await fetch(game.url, { method: "HEAD", cache: "no-store" });
     game.offline = res.status === 404;
   } catch (e) {
-    game.offline = false;
+    // A live github.io site always lets other pages check on it. GitHub's "there isn't
+    // a site here" page doesn't, so being refused while GitHub itself answers means
+    // the game isn't switched on.
+    game.offline = new URL(game.url).hostname.endsWith(".github.io") &&
+      await fetch(game.url, { method: "HEAD", mode: "no-cors", cache: "no-store" }).then(() => true, () => false);
   }
   if (open === game) showStatus(game);
 }
