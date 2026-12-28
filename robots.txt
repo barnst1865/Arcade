@@ -1,0 +1,19 @@
+# The Arcade is for people who have the link. It should not be in search results.
+#
+# These search engines may read the page, because that is how they see its
+# "noindex" tag, which tells them to leave it out of results. If they were
+# blocked here they could never see the tag, and might still list the bare
+# address if another site linked to it.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+Disallow: /shots/
+
+# Everything else, including AI crawlers and image search: stay out.
+User-agent: Googlebot-Image
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: *
+Disallow: /

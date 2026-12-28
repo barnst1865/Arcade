@@ -1,0 +1,185 @@
+@font-face { font-family: Michroma; src: url(fonts/michroma.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Silkscreen; src: url(fonts/silkscreen.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --steel: #2b5a8c;      /* backdrop */
+  --sky: #7fa9cf;
+  --silver: #d3d9e0;     /* the player's shell */
+  --edge: #7b8794;
+  --ink: #17222e;
+  --screen: #0b1522;
+  --lcd: #b6c99a;
+  --lcd-ink: #22301a;
+  --orange: #ff8a00;
+  --gel: #2f7fd6;
+  --body: Verdana, Tahoma, Geneva, "DejaVu Sans", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  padding: 28px 16px calc(28px + env(safe-area-inset-bottom));
+  display: grid; place-items: center;
+  font: 14px/1.55 var(--body); color: var(--ink);
+  /* the diagonal pixel stripes every site had */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' fill-opacity='.11' d='M0 3h1v1H0zM1 2h1v1H1zM2 1h1v1H2zM3 0h1v1H3z'/%3E%3C/svg%3E"),
+    linear-gradient(var(--steel), var(--sky)) fixed;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
+
+/* ---------- the player ---------- */
+.player {
+  width: min(980px, 100%); min-width: 0; padding: 0 22px 22px;
+  border-radius: 46px 46px 22px 22px;
+  border: 1px solid #55626f;
+  background: linear-gradient(#fdfefe, #e3e8ed 70px, var(--silver) 60%, #aeb8c3);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 3px #8390 , inset 2px 0 2px #ffffffb0, inset -2px 0 3px #8c98a5, 0 16px 28px #0d284866;
+}
+.top { display: flex; align-items: center; justify-content: space-between; padding: 17px 20px 14px; }
+h1 {
+  font: 400 30px/1 Michroma, "Arial Black", sans-serif; letter-spacing: -.01em;
+  color: transparent; background: linear-gradient(#6fb2f2, #1f5fa8 48%, #0d3a70 52%, #2f7fd6); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 1px 0 #fff);
+}
+.grille {
+  width: 132px; height: 24px;
+  background: radial-gradient(circle at 50% 40%, #39444f 0 1.8px, #fff 2.2px 2.6px, transparent 3px) 0 0 / 12px 8px;
+}
+
+/* ---------- the screen you flip through ---------- */
+.stage {
+  position: relative; height: clamp(230px, 46vw, 400px); overflow: hidden;
+  border-radius: 10px; border: 1px solid #000;
+  background: linear-gradient(#1b3452, var(--screen) 74%, #1a2f49 74.3%, var(--screen));
+  box-shadow: 0 0 0 5px #8e9aa7, 0 0 0 6px #fff, inset 0 0 40px #000;
+  perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.flip {
+  --w: min(62%, 540px);
+  position: absolute; left: 50%; top: 9%; width: var(--w); aspect-ratio: 16 / 9; padding: 0;
+  border: 0; background: #000; transform-origin: 50% 50%;
+  transform: translateX(-50%) translateX(var(--x, 0)) translateZ(var(--z, 0)) rotateY(var(--r, 0deg));
+  transition: transform .42s cubic-bezier(.25, .8, .3, 1), opacity .3s;
+  -webkit-box-reflect: below 3px linear-gradient(transparent 68%, #0005);
+}
+.flip img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid #ffffff59; pointer-events: none; }
+.flip::after { content: ""; position: absolute; inset: 0; background: var(--screen); opacity: var(--dim, 0); transition: opacity .42s; }
+.flip.away { opacity: 0; pointer-events: none; }
+.flip:focus-visible { outline-offset: -4px; }
+
+/* ---------- buttons and display ---------- */
+.deck { display: flex; align-items: center; gap: 16px; padding: 22px 4px 18px; }
+.gel {
+  position: relative; border: 1px solid #123c69; color: #fff; text-decoration: none;
+  background: linear-gradient(#8cc3f7, #3d8ddf 48%, #1765bd 52%, #46a5f2);
+  box-shadow: inset 0 1px 0 #ffffffb0, 0 1px 0 #fff, 0 2px 4px #0006;
+}
+.gel::before { content: ""; position: absolute; left: 12%; right: 12%; top: 5%; height: 38%; border-radius: 99px; background: linear-gradient(#ffffffd9, #ffffff1f); }
+.gel:hover { filter: brightness(1.08); }
+.gel:active { filter: brightness(.88); box-shadow: inset 0 2px 5px #0008; }
+.round { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; }
+.round.small { width: 44px; height: 44px; }
+.tri { position: relative; width: 0; height: 0; margin-left: 4px; border: 9px solid transparent; border-left: 15px solid #fff; border-right: 0; filter: drop-shadow(0 1px 1px #0008); }
+.tri.left { transform: scaleX(-1); margin: 0 4px 0 0; }
+.small .tri { border-width: 7px; border-left-width: 11px; border-right: 0; }
+
+.lcd {
+  flex: 1; min-width: 0; padding: 9px 16px 11px; text-align: left; border-radius: 6px; border: 1px solid #5c6a50;
+  color: var(--lcd-ink); font-family: Silkscreen, monospace; line-height: 1.2;
+  background: repeating-linear-gradient(#0000 0 2px, #22301a0d 2px 3px), linear-gradient(#a5b98a, var(--lcd));
+  box-shadow: inset 0 2px 6px #22301a8c, 0 1px 0 #fff;
+}
+.lcd span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lcd-name { font-size: 24px; }
+.lcd-line { font-size: 16px; }
+
+/* ---------- the list of games ---------- */
+.list { border: 1px solid; border-color: #6d7986 #fff #fff #6d7986; background: #f7f9fb; max-height: 260px; overflow: auto; }
+.list ul { list-style: none; padding: 0; }
+.row {
+  width: 100%; min-height: 44px; padding: 8px 14px; border: 0; background: none; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr) auto; gap: 14px; align-items: center;
+}
+li:nth-child(even) .row { background: #e6edf4; }
+.row b { color: #174f8f; text-decoration: underline; }
+.row small { font-size: 12px; color: #43515f; }
+.row:hover { background: #ffe9c7; }
+li .row[aria-current="true"] { background: linear-gradient(#4c93dd, #2367b3); color: #fff; }
+.row[aria-current="true"] b, .row[aria-current="true"] small { color: #fff; }
+.row:focus-visible { outline-offset: -3px; outline-color: var(--orange); }
+
+/* ---------- the card ---------- */
+.window {
+  margin: auto; width: min(720px, calc(100% - 20px)); max-height: calc(100dvh - 20px); padding: 0 4px 4px; overflow: auto;
+  border: 0; border-radius: 9px 9px 0 0; color: var(--ink); background: #1c5fc0;
+  box-shadow: inset 0 0 0 1px #0b3a86, 0 18px 50px #0009;
+}
+.window::backdrop { background: #0a1c33b0; }
+.bar {
+  position: sticky; top: 0; z-index: 2; margin: 0 -4px; padding: 6px 6px 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border-radius: 9px 9px 0 0; color: #fff; background: linear-gradient(#0b3a86 1px, #6fb0ff 2px, #2a76e0 16%, #1c5fc0 80%, #124a9e);
+}
+.bar h2 { font: 700 16px/1.3 "Trebuchet MS", var(--body); text-shadow: 1px 1px 1px #0a2c66; }
+.close { position: relative; flex: none; width: 44px; height: 36px; border: 1px solid #fff; border-radius: 5px; background: radial-gradient(circle at 30% 20%, #ffb199, #e0502c 55%, #b5330f); }
+.close::before, .close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 3px; margin: -1.5px -10px; background: #fff; transform: rotate(45deg); }
+.close::after { transform: rotate(-45deg); }
+.close:hover { filter: brightness(1.12); }
+.pane { background: #ece9dc; padding: 12px; }
+.viewer { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid; border-color: #83806f #fff #fff #83806f; touch-action: pan-y; }
+.viewer img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.viewer .round { position: absolute; top: 50%; margin-top: -22px; left: 10px; }
+.viewer #shotNext { left: auto; right: 10px; }
+.count { position: absolute; right: 8px; bottom: 8px; padding: 1px 8px 3px; font: 16px/1.2 Silkscreen, monospace; color: #fff; background: #000; }
+.info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding: 14px 6px 6px; }
+.phone { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 700; }
+.phone svg { flex: none; width: 21px; height: 35px; fill: #3b4653; shape-rendering: crispEdges; }
+.phone .glass { fill: #eef6ff; }
+.phone .mark { display: none; }
+[data-phone="yes"] .yes { display: block; fill: #12801f; }
+[data-phone="no"] .no { display: block; fill: #c42a12; }
+[data-phone="partly"] .partly { display: block; fill: #c76a00; }
+.play {
+  display: block; padding: 14px 34px; border-radius: 99px; border-color: #8a4300; font: 700 18px/1.2 "Trebuchet MS", var(--body); text-align: center;
+  color: #3a1a00; background: linear-gradient(#ffd08a, #ff9f2b 48%, #ff8300 52%, #ffbf47);
+}
+.play::before { left: 6%; right: 6%; }
+.play span { position: relative; }
+.soon { max-width: 190px; padding: 10px 14px; border: 1px dashed #83806f; background: #fffbe6; }
+.noscript { color: #fff; }
+
+@media (max-width: 640px) {
+  body { padding: 10px 8px 20px; place-items: start center; }
+  .player { padding: 0 12px 14px; border-radius: 30px 30px 16px 16px; }
+  .top { padding: 15px 12px 12px; }
+  h1 { font-size: 24px; }
+  .grille { width: 84px; }
+  .stage { height: 56vw; min-height: 190px; }
+  .flip { --w: 74%; }
+  .deck { gap: 10px; padding: 18px 0 14px; }
+  .round { width: 50px; height: 50px; }
+  .lcd { padding: 8px 10px 9px; }
+  .lcd-name { font-size: 16px; }
+  .lcd-line { font-size: 16px; font-family: var(--body); font-size: 12px; }
+  .list { max-height: none; }
+  .row { grid-template-columns: 1fr; gap: 0; padding: 9px 12px; }
+  .row small:last-child { display: none; }
+  .pane { padding: 8px; }
+  .info { grid-template-columns: 1fr; gap: 16px; }
+  .soon { max-width: none; }
+}
+/* a phone held sideways */
+@media (max-height: 480px) and (min-width: 560px) {
+  body { padding: 10px 12px 16px; place-items: start center; }
+  .top { padding-top: 11px; padding-bottom: 10px; }
+  .stage { height: 200px; min-height: 0; }
+  .flip { --w: 290px; }
+  .deck { padding: 14px 0 12px; }
+  .window { width: min(800px, calc(100% - 20px)); }
+  .pane { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .info { grid-template-columns: 1fr; gap: 14px; padding: 0 4px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .flip, .flip::after { transition: none; } }

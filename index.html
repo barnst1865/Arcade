@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcade</title>
+<!-- Keep the Arcade out of search results, and don't tell other sites its address -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b5a8c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="player">
+  <header class="top">
+    <h1>Arcade</h1>
+    <span class="grille" aria-hidden="true"></span>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Flip through the games"></section>
+
+  <div class="deck">
+    <button class="gel round" id="prev" aria-label="Previous game"><i class="tri left"></i></button>
+    <button class="lcd" id="lcd" aria-live="polite">
+      <span class="lcd-name" id="lcdName"></span>
+      <span class="lcd-line" id="lcdLine"></span>
+    </button>
+    <button class="gel round" id="next" aria-label="Next game"><i class="tri"></i></button>
+  </div>
+
+  <nav class="list" aria-label="All games"><ul id="list"></ul></nav>
+</main>
+<noscript><p class="noscript">The Arcade needs JavaScript. Turn it on in your browser to see the games.</p></noscript>
+
+<dialog class="window" id="card" aria-labelledby="cardName">
+  <div class="bar">
+    <h2 id="cardName"></h2>
+    <button class="close" id="close" aria-label="Close"></button>
+  </div>
+  <div class="pane">
+    <div class="viewer" id="viewer">
+      <img id="shot" alt="" width="1120" height="630">
+      <button class="gel round small" id="shotPrev" aria-label="Previous picture"><i class="tri left"></i></button>
+      <button class="gel round small" id="shotNext" aria-label="Next picture"><i class="tri"></i></button>
+      <span class="count" id="shotCount" aria-live="polite"></span>
+    </div>
+    <div class="info">
+      <div class="words">
+        <p id="desc"></p>
+        <p class="phone"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 0h8v1h1v18h-1v1H2v-1H1V1h1z"/><path class="glass" d="M2 3h8v11H2z"/><path class="mark yes" d="M3 9h1v1h1v1h1v-1h1V9h1V8h1V6H8v1H7v1H6v1H5V8H3z"/><path class="mark no" d="M3 5h2v1h2V5h2v2H8v1H7v1h1v1h1v2H7v-1H5v1H3v-2h1V9h1V8H4V7H3z"/><path class="mark partly" d="M3 7h6v3H3z"/></svg><span id="phoneNote"></span></p>
+      </div>
+      <div class="go">
+        <a class="gel play" id="play" rel="noopener noreferrer"></a>
+        <p class="soon" id="soon" hidden>Opening soon. This game isn't online yet.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
